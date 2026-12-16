@@ -9,12 +9,12 @@ import { InputText } from "../components/input-text";
 import { Skeleton } from "../components/skeleton";
 import { Text } from "../components/text";
 
-import TrashIcon from "./assets/icons/trash.svg?react";
-import CheckIcon from "./assets/icons/check.svg?react";
-import XIcon from "./assets/icons/x.svg?react";
-import PencilIcon from "./assets/icons/pencil.svg?react";
-import PlusIcon from "./assets/icons/plus.svg?react";
-import SpinnerIcon from "./assets/icons/spinner.svg?react";
+import TrashIcon from "../assets/icons/trash.svg?react";
+import CheckIcon from "../assets/icons/check.svg?react";
+import XIcon from "../assets/icons/x.svg?react";
+import PencilIcon from "../assets/icons/pencil.svg?react";
+import PlusIcon from "../assets/icons/plus.svg?react";
+import SpinnerIcon from "../assets/icons/spinner.svg?react";
 
 export function ComponentsPage() {
   return (
