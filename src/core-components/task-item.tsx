@@ -10,8 +10,8 @@ import PencilIcon from "../assets/icons/pencil.svg?react";
 import XIcon from "../assets/icons/x.svg?react";
 import CheckIcon from "../assets/icons/check.svg?react";
 
-export default function TaskItem() {
-  const [isEditing, setIsEditing] = React.useState(true);
+export function TaskItem() {
+  const [isEditing, setIsEditing] = React.useState(false);
 
   function handleEditTask() {
     setIsEditing(true);

@@ -1,7 +1,7 @@
 import { Badge } from "../components/badge";
 import { Text } from "../components/text";
 
-export default function TasksSummary() {
+export function TasksSummary() {
   return (
     <>
       <div className="flex items-center gap-2">
