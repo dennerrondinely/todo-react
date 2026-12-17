@@ -32,8 +32,24 @@ export function useTask() {
     setTasks(updatedTask);
   }
 
+  function updateTaskStatus(id: Task["id"], concluded: boolean) {
+    const updatedTask = tasks.map((task) => {
+      if (task.id === id) {
+        return {
+          ...task,
+          concluded,
+        };
+      }
+
+      return task;
+    });
+
+    setTasks(updatedTask);
+  }
+
   return {
     prepareTask,
     updateTask,
+    updateTaskStatus,
   };
 }

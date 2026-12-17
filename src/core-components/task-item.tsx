@@ -22,7 +22,7 @@ interface TaskItemProps {
 export function TaskItem({ task }: TaskItemProps) {
   const [taskTitle, setTaskTitle] = useState(task.title)
   const [isEditing, setIsEditing] = useState(task?.state === TaskState.Creating);
-  const { updateTask } = useTask()
+  const { updateTask, updateTaskStatus } = useTask()
 
   function handleEditTask() {
     setIsEditing(true);
@@ -34,6 +34,12 @@ export function TaskItem({ task }: TaskItemProps) {
 
   function handleChangeTaskTitle(event: React.ChangeEvent<HTMLInputElement>) {
     setTaskTitle(event.target.value || "")
+  }
+
+  function handleUpdateTaskStatus(event: React.ChangeEvent<HTMLInputElement>) {
+    const { checked } = event.target
+
+    updateTaskStatus(task.id, checked)
   }
 
   function handleSaveTask(event: React.SubmitEvent<HTMLFormElement>) {
@@ -49,8 +55,8 @@ export function TaskItem({ task }: TaskItemProps) {
       {!isEditing ? (
         <div className="flex items-center gap-4">
           <InputCheckbox
-            value={task?.concluded?.toString()}
             checked={task?.concluded}
+            onChange={handleUpdateTaskStatus}
           />
           <Text className={cx("flex-1", {
             "line-through": task?.concluded
