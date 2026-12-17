@@ -47,9 +47,16 @@ export function useTask() {
     setTasks(updatedTask);
   }
 
+  function deleteTask(id: Task["id"]) {
+    const filteredTasks = tasks.filter((task) => task.id !== id);
+
+    setTasks(filteredTasks);
+  }
+
   return {
     prepareTask,
     updateTask,
     updateTaskStatus,
+    deleteTask,
   };
 }

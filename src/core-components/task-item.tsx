@@ -22,13 +22,17 @@ interface TaskItemProps {
 export function TaskItem({ task }: TaskItemProps) {
   const [taskTitle, setTaskTitle] = useState(task.title)
   const [isEditing, setIsEditing] = useState(task?.state === TaskState.Creating);
-  const { updateTask, updateTaskStatus } = useTask()
+  const { updateTask, updateTaskStatus, deleteTask } = useTask()
 
   function handleEditTask() {
     setIsEditing(true);
   }
 
   function handleExitEditTask() {
+    if (task.state === TaskState.Creating) {
+      handleDeleteTask();
+    }
+    
     setIsEditing(false);
   }
 
@@ -50,6 +54,10 @@ export function TaskItem({ task }: TaskItemProps) {
     setIsEditing(false)
   }
 
+  function handleDeleteTask() {
+    deleteTask(task.id)
+  }
+
   return (
     <Card size="md">
       {!isEditing ? (
@@ -68,6 +76,7 @@ export function TaskItem({ task }: TaskItemProps) {
             <ButtonIcon
               icon={TrashIcon}
               variant="tertiary"
+              onClick={handleDeleteTask}
             />
             <ButtonIcon
               icon={PencilIcon}
