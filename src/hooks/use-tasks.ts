@@ -5,9 +5,9 @@ export function useTasks() {
   const [tasks, setTasks] = useLocalStorage<Task[]>(TASKS_KEY, []);
   return {
     tasks,
-    tasksCount: tasks.length,
+    createdTasksCount: tasks.filter((task) => task.state === TaskState.Created).length,
     concludedTasks: tasks.filter((task) => task.concluded).length,
-    hasCreatingTask: tasks.some(task => task.state === TaskState.Creating),
+    hasCreatingTask: tasks.some((task) => task.state === TaskState.Creating),
     setTasks,
   };
 }
