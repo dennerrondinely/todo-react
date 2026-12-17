@@ -1,5 +1,5 @@
 import useLocalStorage from "use-local-storage";
-import { TASKS_KEY, type Task } from "../models/task";
+import { TASKS_KEY, TaskState, type Task } from "../models/task";
 
 export function useTasks() {
   const [tasks, setTasks] = useLocalStorage<Task[]>(TASKS_KEY, []);
@@ -7,6 +7,7 @@ export function useTasks() {
     tasks,
     tasksCount: tasks.length,
     concludedTasks: tasks.filter((task) => task.concluded).length,
+    hasCreatingTask: tasks.some(task => task.state === TaskState.Creating),
     setTasks,
   };
 }

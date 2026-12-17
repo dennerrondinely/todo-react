@@ -1,4 +1,4 @@
-import { TaskState } from "../models/task";
+import { TaskState, type Task } from "../models/task";
 import { getId } from "../utils/getId";
 import { useTasks } from "./use-tasks";
 
@@ -15,7 +15,25 @@ export function useTask() {
       },
     ]);
   }
+
+  function updateTask(id: Task["id"], payload: { title: Task["title"] }) {
+    const updatedTask = tasks.map((task) => {
+      if (task.id === id) {
+        return {
+          ...task,
+          ...payload,
+          state: TaskState.Created,
+        };
+      }
+
+      return task;
+    });
+
+    setTasks(updatedTask);
+  }
+
   return {
     prepareTask,
+    updateTask,
   };
 }

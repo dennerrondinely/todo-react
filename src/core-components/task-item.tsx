@@ -1,4 +1,6 @@
-import React from "react";
+import { useState } from "react";
+import { cx } from "class-variance-authority";
+
 import { ButtonIcon } from "../components/button-icon";
 import { Card } from "../components/card";
 import { InputCheckbox } from "../components/input-checkbox";
@@ -10,8 +12,17 @@ import PencilIcon from "../assets/icons/pencil.svg?react";
 import XIcon from "../assets/icons/x.svg?react";
 import CheckIcon from "../assets/icons/check.svg?react";
 
-export function TaskItem() {
-  const [isEditing, setIsEditing] = React.useState(false);
+import { TaskState, type Task } from "../models/task";
+import { useTask } from "../hooks/use-task";
+
+interface TaskItemProps {
+  task: Task
+}
+
+export function TaskItem({ task }: TaskItemProps) {
+  const [taskTitle, setTaskTitle] = useState(task.title)
+  const [isEditing, setIsEditing] = useState(task?.state === TaskState.Creating);
+  const { updateTask } = useTask()
 
   function handleEditTask() {
     setIsEditing(true);
@@ -21,33 +32,63 @@ export function TaskItem() {
     setIsEditing(false);
   }
 
+  function handleChangeTaskTitle(event: React.ChangeEvent<HTMLInputElement>) {
+    setTaskTitle(event.target.value || "")
+  }
+
+  function handleSaveTask(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    updateTask(task.id, {
+      title: taskTitle
+    })
+    setIsEditing(false)
+  }
+
   return (
-    <Card size="md" className="flex items-center gap-4">
+    <Card size="md">
       {!isEditing ? (
-        <>
-          <InputCheckbox />
-          <Text className="flex-1">🛒 Fazer compras da semana</Text>
+        <div className="flex items-center gap-4">
+          <InputCheckbox
+            value={task?.concluded?.toString()}
+            checked={task?.concluded}
+          />
+          <Text className={cx("flex-1", {
+            "line-through": task?.concluded
+          })}
+          >
+            {task.title}
+          </Text>
           <div className="flex gap-1">
-            <ButtonIcon icon={TrashIcon} variant="tertiary" />
+            <ButtonIcon
+              icon={TrashIcon}
+              variant="tertiary"
+            />
             <ButtonIcon
               icon={PencilIcon}
               variant="tertiary"
               onClick={handleEditTask}
             />
           </div>
-        </>
+        </div>
       ) : (
-        <>
-          <InputText className="flex-1" />
+        <form className="flex items-center gap-4" onSubmit={handleSaveTask}>
+          <InputText
+            className="flex-1"
+            required
+            autoFocus
+            value={taskTitle}
+            onChange={handleChangeTaskTitle}
+          />
           <div className="flex gap-1">
             <ButtonIcon
               icon={XIcon}
               variant="secondary"
               onClick={handleExitEditTask}
+              type="button"
             />
-            <ButtonIcon icon={CheckIcon} variant="primary" />
+            <ButtonIcon icon={CheckIcon} variant="primary" type="submit" />
           </div>
-        </>
+        </form>
       )}
     </Card>
   );
